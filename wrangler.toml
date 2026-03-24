@@ -1,0 +1,8 @@
+name = "lead-tracker-api"
+main = "src/worker.js"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lead-tracker-db"
+database_id = "your-d1-database-id"

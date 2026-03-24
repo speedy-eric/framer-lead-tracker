@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리드 대시보드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── Login ── */
+    #login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+    }
+
+    .login-box {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(22, 93, 245, 0.10), 0 1px 4px rgba(0,0,0,0.06);
+      padding: 48px 40px 40px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      background: #165df5;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .login-logo svg { width: 28px; height: 28px; fill: #fff; }
+
+    .login-box h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .login-box p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    .login-box input[type="password"]:focus {
+      border-color: #165df5;
+      box-shadow: 0 0 0 3px rgba(22, 93, 245, 0.10);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: #165df5;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .login-btn:hover { background: #1251d6; }
+    .login-btn:active { transform: scale(0.98); }
+
+    .login-error {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #dc2626;
+      font-size: 13px;
+    }
+
+    /* ── App ── */
+    #app { display: none; }
+
+    /* Header */
+    .app-header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .app-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-header h1 span.badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: #165df5;
+      border-radius: 7px;
+    }
+
+    .app-header h1 span.badge svg { width: 14px; height: 14px; fill: #fff; }
+
+    .logout-btn {
+      padding: 7px 16px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #64748b;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .logout-btn:hover { background: #e2e8f0; color: #1e293b; }
+
+    /* Main container */
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    /* Date filter */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 4px;
+    }
+
+    .filter-bar label {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .filter-bar input[type="date"] {
+      padding: 7px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1e293b;
+      outline: none;
+      background: #f8fafc;
+      transition: border-color 0.2s;
+    }
+
+    .filter-bar input[type="date"]:focus {
+      border-color: #165df5;
+      background: #fff;
+    }
+
+    .filter-sep { color: #cbd5e1; font-size: 16px; }
+
+    .filter-btn {
+      padding: 7px 20px;
+      background: #165df5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .filter-btn:hover { background: #1251d6; }
+
+    /* Stats cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .stat-card .label {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    .stat-card .change {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .change.up { color: #16a34a; }
+    .change.down { color: #dc2626; }
+    .change.neutral { color: #94a3b8; }
+
+    /* Grid 2col */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px 22px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    /* Bar chart */
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-label {
+      width: 110px;
+      min-width: 80px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 500;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 20px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #165df5;
+      border-radius: 6px;
+      transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    }
+
+    .bar-count {
+      width: 36px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .table-header .card-title { margin-bottom: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: #f8fafc;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background 0.1s;
+    }
+
+    tbody tr:hover { background: #f8fafc; }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Badge */
+    .source-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #165df5;
+      white-space: nowrap;
+    }
+
+    /* CSV export button */
+    .export-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #475569;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .export-btn:hover { background: #e2e8f0; color: #1e293b; }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid #f1f5f9;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-info {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .pagination-buttons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .page-btn {
+      padding: 6px 14px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #475569;
+      cursor: pointer;
+      transition: background 0.1s, border-color 0.1s;
+    }
+
+    .page-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-btn.active { background: #165df5; color: #fff; border-color: #165df5; }
+
+    /* Spinner */
+    .spinner-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      color: #94a3b8;
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid #e2e8f0;
+      border-top-color: #165df5;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .main { padding: 16px 12px 40px; }
+      .app-header { padding: 0 14px; }
+      .filter-bar { padding: 12px 14px; }
+      .stat-card .value { font-size: 26px; }
+      .bar-label { width: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <h1>리드 대시보드</h1>
+    <p>관리자 비밀번호를 입력해주세요</p>
+    <input type="password" id="password-input" placeholder="비밀번호" autocomplete="current-password" />
+    <button class="login-btn" id="login-btn">로그인</button>
+    <div class="login-error" id="login-error">비밀번호가 올바르지 않습니다.</div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <header class="app-header">
+    <h1>
+      <span class="badge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </span>
+      리드 대시보드
+    </h1>
+    <button class="logout-btn" id="logout-btn">로그아웃</button>
+  </header>
+
+  <div class="main">
+    <!-- Date Filter -->
+    <div class="section-title">기간 설정</div>
+    <div class="filter-bar">
+      <label for="date-from">시작일</label>
+      <input type="date" id="date-from" />
+      <span class="filter-sep">—</span>
+      <label for="date-to">종료일</label>
+      <input type="date" id="date-to" />
+      <button class="filter-btn" id="filter-btn">조회</button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="section-title" style="margin-top:24px;">요약</div>
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="label">이번 달 리드</div>
+        <div class="value" id="stat-this-month">—</div>
+        <div class="change neutral" id="stat-change">지난달 대비 —</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">지난 달 리드</div>
+        <div class="value" id="stat-last-month">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">조회 기간 총 리드</div>
+        <div class="value" id="stat-total">—</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="section-title">채널별 현황</div>
+    <div class="grid-2">
+      <!-- Bar chart -->
+      <div class="card">
+        <div class="card-title">채널별 리드</div>
+        <div id="bar-chart">
+          <div class="spinner-wrap"><div class="spinner"></div> 로딩 중…</div>
+        </div>
+      </div>
+
+      <!-- Campaign table -->
+      <div class="card">
+        <div class="card-title">캠페인별 리드</div>
+        <div id="campaign-table">
+          <div class="spinner-wrap"><div class="spinner"></div> 로딩 중…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lead List -->
+    <div class="section-title">리드 목록</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="card-title">전체 리드</div>
+        <button class="export-btn" id="export-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          CSV 내보내기
+        </button>
+      </div>
+      <div id="leads-table">
+        <div class="spinner-wrap"><div class="spinner"></div> 로딩 중…</div>
+      </div>
+      <div class="pagination" id="pagination" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'https://your-worker-name.your-account.workers.dev';
+  const PAGE_SIZE = 20;
+
+  let authToken = '';
+  let currentPage = 0;
+  let totalLeads = 0;
+  let allLeadsCache = [];
+  let statsCache = null;
+
+  // ── Helpers ──────────────────────────────────────────────
+
+  function getDateRange() {
+    return {
+      from: document.getElementById('date-from').value,
+      to: document.getElementById('date-to').value,
+    };
+  }
+
+  function setDefaultDateRange() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const firstDay = `${y}-${m}-01`;
+    const lastDay = new Date(y, now.getMonth() + 1, 0);
+    const lastDayStr = `${y}-${m}-${String(lastDay.getDate()).padStart(2, '0')}`;
+    document.getElementById('date-from').value = firstDay;
+    document.getElementById('date-to').value = lastDayStr;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '—';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatDate(str) {
+    if (!str) return '—';
+    var d = new Date(str);
+    if (isNaN(d)) return str.slice(0, 10);
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+
+  async function apiFetch(path, options = {}) {
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {}),
+      ...(options.headers || {}),
+    };
+    const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+    return res;
+  }
+
+  // ── Login ─────────────────────────────────────────────────
+
+  async function doLogin() {
+    const password = document.getElementById('password-input').value.trim();
+    if (!password) return;
+
+    const btn = document.getElementById('login-btn');
+    btn.disabled = true;
+    btn.textContent = '로그인 중…';
+
+    try {
+      const res = await apiFetch('/api/auth', {
+        method: 'POST',
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.token) {
+        authToken = data.token;
+        sessionStorage.setItem('lt_token', authToken);
+        showApp();
+      } else {
+        showLoginError();
+      }
+    } catch (e) {
+      showLoginError('서버 연결에 실패했습니다.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '로그인';
+    }
+  }
+
+  function showLoginError(msg) {
+    const el = document.getElementById('login-error');
+    el.textContent = msg || '비밀번호가 올바르지 않습니다.';
+    el.style.display = 'block';
+  }
+
+  function showApp() {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    setDefaultDateRange();
+    loadAll();
+  }
+
+  function doLogout() {
+    authToken = '';
+    sessionStorage.removeItem('lt_token');
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('password-input').value = '';
+    document.getElementById('login-error').style.display = 'none';
+  }
+
+  // ── Load All ──────────────────────────────────────────────
+
+  async function loadAll() {
+    await Promise.all([loadStats(), loadLeads(0)]);
+  }
+
+  // ── Stats ─────────────────────────────────────────────────
+
+  async function loadStats() {
+    const { from, to } = getDateRange();
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+
+    try {
+      const res = await apiFetch(`/api/stats?${params}`);
+      if (res.status === 401) { doLogout(); return; }
+      const data = await res.json();
+      statsCache = data;
+      renderStats(data);
+    } catch (e) {
+      console.error('loadStats error', e);
+    }
+  }
+
+  function renderStats(data) {
+    document.getElementById('stat-this-month').textContent = data.thisMonth ?? 0;
+    document.getElementById('stat-last-month').textContent = data.lastMonth ?? 0;
+
+    const changeEl = document.getElementById('stat-change');
+    const diff = (data.thisMonth ?? 0) - (data.lastMonth ?? 0);
+    changeEl.className = 'change';
+    if (diff > 0) {
+      changeEl.classList.add('up');
+      changeEl.textContent = `▲ ${diff} 지난달 대비 증가`;
+    } else if (diff < 0) {
+      changeEl.classList.add('down');
+      changeEl.textContent = `▼ ${Math.abs(diff)} 지난달 대비 감소`;
+    } else {
+      changeEl.classList.add('neutral');
+      changeEl.textContent = '지난달과 동일';
+    }
+
+    renderBarChart(data.bySource || []);
+    renderCampaignTable(data.byCampaign || []);
+  }
+
+  // ── Bar Chart ─────────────────────────────────────────────
+
+  function renderBarChart(bySource) {
+    const container = document.getElementById('bar-chart');
+    if (!bySource.length) {
+      container.innerHTML = '<div class="empty">데이터가 없습니다</div>';
+      return;
+    }
+    const max = Math.max(...bySource.map(r => r.count), 1);
+    const rows = bySource.map(r => {
+      const pct = Math.round((r.count / max) * 100);
+      const label = r.source || '(직접)';
+      return `
+        <div class="bar-row">
+          <div class="bar-label" title="${escapeHtml(label)}">${escapeHtml(label)}</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="bar-count">${r.count}</div>
+        </div>`;
+    }).join('');
+    container.innerHTML = `<div class="bar-list">${rows}</div>`;
+  }
+
+  // ── Campaign Table ────────────────────────────────────────
+
+  function renderCampaignTable(byCampaign) {
+    const container = document.getElementById('campaign-table');
+    if (!byCampaign.length) {
+      container.innerHTML = '<div class="empty">데이터가 없습니다</div>';
+      return;
+    }
+    const rows = byCampaign.map(r => `
+      <tr>
+        <td><span class="source-badge">${escapeHtml(r.source || '—')}</span></td>
+        <td>${escapeHtml(r.campaign || '—')}</td>
+        <td style="font-weight:600;text-align:right;">${r.count}</td>
+      </tr>`).join('');
+    container.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>채널</th>
+            <th>캠페인</th>
+            <th style="text-align:right;">리드 수</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  // ── Leads ─────────────────────────────────────────────────
+
+  async function loadLeads(page) {
+    currentPage = page;
+    const { from, to } = getDateRange();
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+    params.set('limit', PAGE_SIZE);
+    params.set('offset', page * PAGE_SIZE);
+
+    document.getElementById('leads-table').innerHTML =
+      '<div class="spinner-wrap"><div class="spinner"></div> 로딩 중…</div>';
+    document.getElementById('pagination').style.display = 'none';
+
+    try {
+      const res = await apiFetch(`/api/leads?${params}`);
+      if (res.status === 401) { doLogout(); return; }
+      const data = await res.json();
+      totalLeads = data.total ?? 0;
+      allLeadsCache = data.leads ?? [];
+      document.getElementById('stat-total').textContent = totalLeads;
+      renderLeadsTable(allLeadsCache);
+      renderPagination();
+    } catch (e) {
+      document.getElementById('leads-table').innerHTML =
+        '<div class="empty">데이터를 불러오지 못했습니다</div>';
+      console.error('loadLeads error', e);
+    }
+  }
+
+  function renderLeadsTable(leads) {
+    const container = document.getElementById('leads-table');
+    if (!leads.length) {
+      container.innerHTML = '<div class="empty">리드가 없습니다</div>';
+      return;
+    }
+    const rows = leads.map(l => `
+      <tr>
+        <td style="white-space:nowrap;">${formatDate(l.created_at)}</td>
+        <td>${escapeHtml(l.company)}</td>
+        <td>${escapeHtml(l.name)}</td>
+        <td style="white-space:nowrap;">${escapeHtml(l.email)}</td>
+        <td><span class="source-badge">${escapeHtml(l.utm_source || '직접')}</span></td>
+        <td>${escapeHtml(l.utm_medium)}</td>
+        <td>${escapeHtml(l.utm_campaign)}</td>
+        <td>${escapeHtml(l.utm_term)}</td>
+        <td>${escapeHtml(l.utm_content)}</td>
+      </tr>`).join('');
+    container.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>날짜</th>
+            <th>회사</th>
+            <th>담당자</th>
+            <th>이메일</th>
+            <th>Source</th>
+            <th>Medium</th>
+            <th>Campaign</th>
+            <th>Term</th>
+            <th>Content</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  function renderPagination() {
+    const pag = document.getElementById('pagination');
+    const totalPages = Math.ceil(totalLeads / PAGE_SIZE);
+    if (totalPages <= 1) {
+      pag.style.display = 'none';
+      return;
+    }
+    pag.style.display = 'flex';
+
+    const start = currentPage * PAGE_SIZE + 1;
+    const end = Math.min((currentPage + 1) * PAGE_SIZE, totalLeads);
+
+    // Show up to 5 page buttons around current
+    let buttons = '';
+    const range = 2;
+    for (let i = 0; i < totalPages; i++) {
+      if (
+        i === 0 ||
+        i === totalPages - 1 ||
+        (i >= currentPage - range && i <= currentPage + range)
+      ) {
+        buttons += `<button class="page-btn${i === currentPage ? ' active' : ''}" data-page="${i}">${i + 1}</button>`;
+      } else if (i === currentPage - range - 1 || i === currentPage + range + 1) {
+        buttons += `<span style="color:#94a3b8;padding:0 4px;">…</span>`;
+      }
+    }
+
+    pag.innerHTML = `
+      <div class="pagination-info">${start}–${end} / 총 ${totalLeads}개</div>
+      <div class="pagination-buttons">
+        <button class="page-btn" id="prev-btn" ${currentPage === 0 ? 'disabled' : ''}>이전</button>
+        ${buttons}
+        <button class="page-btn" id="next-btn" ${currentPage >= totalPages - 1 ? 'disabled' : ''}>다음</button>
+      </div>`;
+
+    document.getElementById('prev-btn').addEventListener('click', () => loadLeads(currentPage - 1));
+    document.getElementById('next-btn').addEventListener('click', () => loadLeads(currentPage + 1));
+    pag.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => loadLeads(parseInt(btn.dataset.page, 10)));
+    });
+  }
+
+  // ── CSV Export ────────────────────────────────────────────
+
+  async function exportCSV() {
+    const btn = document.getElementById('export-btn');
+    btn.disabled = true;
+    btn.textContent = '내보내는 중…';
+
+    try {
+      const { from, to } = getDateRange();
+      const params = new URLSearchParams();
+      if (from) params.set('from', from);
+      if (to) params.set('to', to);
+      params.set('limit', 10000);
+      params.set('offset', 0);
+
+      const res = await apiFetch(`/api/leads?${params}`);
+      if (res.status === 401) { doLogout(); return; }
+      const data = await res.json();
+      const leads = data.leads ?? [];
+
+      const cols = [
+        '날짜', '회사', '담당자', '이메일', '전화', '플랜', '메시지',
+        'UTM Source', 'UTM Medium', 'UTM Campaign', 'UTM Term', 'UTM Content',
+        'Referrer', 'Landing Page', 'Form Page', 'Visit Timestamp',
+      ];
+      const fields = [
+        'created_at', 'company', 'name', 'email', 'phone', 'plan', 'message',
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+        'referrer', 'landing_page', 'form_page', 'visit_timestamp',
+      ];
+
+      const csvRows = [cols.map(c => `"${c}"`).join(',')];
+      leads.forEach(l => {
+        csvRows.push(fields.map(f => {
+          const v = l[f] ?? '';
+          return `"${String(v).replace(/"/g, '""')}"`;
+        }).join(','));
+      });
+
+      // UTF-8 BOM for Excel
+      const bom = '\uFEFF';
+      const blob = new Blob([bom + csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `leads_${date}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      alert('CSV 내보내기에 실패했습니다.');
+      console.error(e);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        CSV 내보내기`;
+    }
+  }
+
+  // ── Event Listeners ───────────────────────────────────────
+
+  document.getElementById('login-btn').addEventListener('click', doLogin);
+  document.getElementById('password-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('logout-btn').addEventListener('click', doLogout);
+  document.getElementById('filter-btn').addEventListener('click', loadAll);
+  document.getElementById('export-btn').addEventListener('click', exportCSV);
+
+  // ── Auto-login from session ───────────────────────────────
+
+  (function init() {
+    const saved = sessionStorage.getItem('lt_token');
+    if (saved) {
+      authToken = saved;
+      showApp();
+    }
+  })();
+</script>
+</body>
+</html>
