@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Framer Lead Tracker 설치 가이드</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .hero-btn:hover { background: #2563eb; }
+
+    /* Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #eff6ff;
+      color: #3b82f6;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+      margin-top: 28px;
+    }
+
+    p { margin-bottom: 12px; color: #475569; }
+
+    /* Feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      background: #eff6ff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 0;
+    }
+
+    /* Steps */
+    .step {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    /* Code block */
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+      margin: 8px 0 12px;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #e11d48;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .code-comment { color: #64748b; }
+    .code-string { color: #34d399; }
+    .code-keyword { color: #f472b6; }
+
+    /* Architecture */
+    .arch-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 24px;
+      border-radius: 12px;
+      font-family: 'SF Mono', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    .arch-highlight { color: #3b82f6; font-weight: 700; }
+    .arch-green { color: #34d399; }
+    .arch-yellow { color: #fbbf24; }
+    .arch-dim { color: #64748b; }
+
+    /* Info box */
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #1e40af;
+    }
+
+    .info-box strong { font-weight: 700; }
+
+    .warn-box {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #92400e;
+    }
+
+    /* Cost table */
+    .cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .cost-table th {
+      background: #f8fafc;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .cost-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+    }
+
+    .cost-free {
+      display: inline-block;
+      padding: 2px 10px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid #e2e8f0;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .footer a { color: #3b82f6; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 48px; }
+      .hero h1 { font-size: 26px; }
+      .container { padding: 32px 16px 60px; }
+      .step { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">Open Source &middot; 100% 무료</div>
+  <h1>Framer Lead Tracker<br>설치 가이드</h1>
+  <p>Framer 웹사이트 문의 폼에서 리드 데이터를 수집하고,<br>UTM 유입 경로를 자동 추적하는 시스템</p>
+  <a href="https://github.com/speedy-eric/framer-lead-tracker" class="hero-btn" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+    GitHub에서 보기
+  </a>
+</div>
+
+<div class="container">
+
+  <!-- 이런 분에게 -->
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <h2>이런 분에게 필요합니다</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F4CA;</div>
+        <h4>리드 유입 경로 분석</h4>
+        <p>구글, 네이버, SNS 등 어디서 방문자가 왔는지 자동 추적</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F4DD;</div>
+        <h4>Framer 폼 데이터 수집</h4>
+        <p>기존 Framer 폼 기능을 유지하면서 리드 데이터를 별도 저장</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F4B0;</div>
+        <h4>100% 무료 운영</h4>
+        <p>Cloudflare 무료 플랜으로 충분. 서버 비용 0원</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#x1F4E8;</div>
+        <h4>이메일 알림</h4>
+        <p>새 문의가 들어오면 즉시 이메일로 알림 (선택 기능)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 아키텍처 -->
+  <div class="section">
+    <div class="section-label">Architecture</div>
+    <h2>시스템 구조</h2>
+    <div class="arch-box">
+<span class="arch-dim">[방문자]</span> ── <span class="arch-highlight">Framer 웹사이트</span> + <span class="arch-green">tracking.js</span>
+    │
+    ├── <span class="arch-dim">Framer Hook (기존 폼 동작 유지)</span>
+    │
+    └── <span class="arch-highlight">Lead Tracker API</span> <span class="arch-dim">(Cloudflare Workers)</span>
+              │
+              ├── <span class="arch-yellow">Cloudflare D1</span> <span class="arch-dim">(데이터 저장)</span>
+              └── <span class="arch-dim">Resend API (이메일 알림, 선택)</span>
+
+<span class="arch-dim">[관리자]</span> ── <span class="arch-highlight">대시보드</span> <span class="arch-dim">(Cloudflare Pages)</span>
+    │
+    └── <span class="arch-highlight">Lead Tracker API</span> <span class="arch-dim">(데이터 조회)</span>
+    </div>
+  </div>
+
+  <!-- 사전 준비 -->
+  <div class="section">
+    <div class="section-label">Prerequisites</div>
+    <h2>사전 준비</h2>
+    <div class="step">
+      <p>아래 항목이 준비되어야 합니다:</p>
+      <ul style="padding-left:20px; color:#475569; font-size:14px; line-height:2;">
+        <li><a href="https://dash.cloudflare.com/sign-up" target="_blank" style="color:#3b82f6;">Cloudflare 계정</a> (무료)</li>
+        <li><a href="https://nodejs.org/" target="_blank" style="color:#3b82f6;">Node.js</a> 설치 (Wrangler CLI용)</li>
+        <li>Framer 웹사이트 (문의 폼이 있는 페이지)</li>
+      </ul>
+      <pre><code><span class="code-comment"># Wrangler CLI 설치</span>
+npm install -g wrangler
+
+<span class="code-comment"># Cloudflare 로그인</span>
+wrangler login</code></pre>
+    </div>
+  </div>
+
+  <!-- 설치 단계 -->
+  <div class="section">
+    <div class="section-label">Installation</div>
+    <h2>설치 (10분 소요)</h2>
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <h4>프로젝트 다운로드</h4>
+      <pre><code>git clone https://github.com/speedy-eric/framer-lead-tracker.git
+cd framer-lead-tracker</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <h4>D1 데이터베이스 생성</h4>
+      <pre><code><span class="code-comment"># 데이터베이스 생성</span>
+wrangler d1 create lead-tracker-db
+
+<span class="code-comment"># 출력된 database_id를 wrangler.toml에 입력</span></code></pre>
+      <p><code>wrangler.toml</code>을 열고 <code>database_id</code>를 방금 생성된 ID로 교체합니다.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <h4>테이블 생성</h4>
+      <pre><code>wrangler d1 execute lead-tracker-db --file=schema.sql</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <h4>관리자 비밀번호 설정</h4>
+      <pre><code><span class="code-comment"># 대시보드 로그인 비밀번호 설정 (필수)</span>
+wrangler secret put ADMIN_PASSWORD
+<span class="code-comment"># 프롬프트에 원하는 비밀번호 입력</span></code></pre>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <h4>CORS 설정</h4>
+      <p><code>src/worker.js</code>의 <code>ALLOWED_ORIGINS</code>에 본인 도메인을 추가합니다:</p>
+      <pre><code><span class="code-keyword">const</span> ALLOWED_ORIGINS = [
+  <span class="code-string">'https://www.내도메인.com'</span>,
+  <span class="code-string">'https://내도메인.com'</span>,
+  <span class="code-string">'https://내대시보드.pages.dev'</span>,
+  <span class="code-string">'http://localhost:3000'</span>,
+];</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="step-number">6</div>
+      <h4>API 배포</h4>
+      <pre><code>wrangler deploy</code></pre>
+      <p>배포 후 출력되는 Worker URL을 메모합니다. 예: <code>https://lead-tracker-api.내계정.workers.dev</code></p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">7</div>
+      <h4>대시보드 설정 + 배포</h4>
+      <p><code>dashboard/index.html</code>에서 API URL을 수정합니다:</p>
+      <pre><code><span class="code-keyword">const</span> API_URL = <span class="code-string">'https://lead-tracker-api.내계정.workers.dev'</span>;</code></pre>
+      <p>배포:</p>
+      <pre><code>cd dashboard
+npx wrangler pages deploy . --project-name=lead-tracker-dashboard --branch=main</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="step-number">8</div>
+      <h4>tracking.js 설정</h4>
+      <p><code>dashboard/tracking.js</code>에서 두 가지를 수정합니다:</p>
+      <p><strong>1) API URL 변경:</strong></p>
+      <pre><code><span class="code-keyword">var</span> API_URL = <span class="code-string">'https://lead-tracker-api.내계정.workers.dev'</span>;</code></pre>
+      <p><strong>2) FIELD_MAP을 본인 Framer 폼 필드명에 맞게 수정:</strong></p>
+      <pre><code><span class="code-keyword">var</span> FIELD_MAP = {
+  company: [<span class="code-string">'회사명'</span>, <span class="code-string">'회사'</span>],
+  name:    [<span class="code-string">'성함'</span>, <span class="code-string">'이름'</span>],
+  email:   [<span class="code-string">'이메일'</span>],
+  phone:   [<span class="code-string">'연락처'</span>],
+  message: [<span class="code-string">'문의 사항'</span>, <span class="code-string">'문의내용'</span>]
+};</code></pre>
+      <div class="info-box">
+        <strong>폼 필드명 확인 방법:</strong> Framer 사이트에서 F12 → Network 탭 → 필터에 <code>submit</code> 입력 → 폼 제출 → submit 요청 클릭 → Payload 탭에서 필드 이름 확인
+      </div>
+      <p>수정 후 대시보드 재배포:</p>
+      <pre><code>npx wrangler pages deploy . --project-name=lead-tracker-dashboard --branch=main</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="step-number">9</div>
+      <h4>Framer에 스크립트 삽입</h4>
+      <p>Framer > Site Settings > Custom Code > Start of <code>&lt;head&gt;</code>에 추가:</p>
+      <pre><code>&lt;script src=<span class="code-string">"https://내대시보드.pages.dev/tracking.js?v=1"</span>&gt;&lt;/script&gt;</code></pre>
+      <p>Publish 클릭으로 적용합니다.</p>
+      <div class="warn-box">
+        <strong>주의:</strong> tracking.js를 수정할 때마다 <code>?v=1</code>을 <code>?v=2</code>, <code>?v=3</code>으로 올려서 캐시를 갱신하세요.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">10</div>
+      <h4>테스트</h4>
+      <p>시크릿 모드에서 사이트 접속 → 폼 제출 → 대시보드에서 리드 확인</p>
+      <div class="info-box">
+        <strong>디버깅:</strong> F12 → Network 탭 → 필터에 <code>leads</code> → 폼 제출 시 우리 API로 요청이 가는지 확인
+      </div>
+    </div>
+  </div>
+
+  <!-- 이메일 알림 (선택) -->
+  <div class="section">
+    <div class="section-label">Optional</div>
+    <h2>이메일 알림 설정 (선택)</h2>
+    <p>새 리드가 접수될 때 이메일 알림을 받으려면 <a href="https://resend.com" target="_blank" style="color:#3b82f6;">Resend</a> API 키가 필요합니다.</p>
+    <pre><code><span class="code-comment"># Resend API 키</span>
+wrangler secret put RESEND_API_KEY
+
+<span class="code-comment"># 알림 받을 이메일</span>
+wrangler secret put NOTIFY_EMAIL</code></pre>
+    <p>설정 후 <code>wrangler deploy</code>로 재배포합니다.</p>
+  </div>
+
+  <!-- 비용 -->
+  <div class="section">
+    <div class="section-label">Cost</div>
+    <h2>운영 비용</h2>
+    <p>Cloudflare 무료 플랜 기준:</p>
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>서비스</th>
+          <th>무료 한도</th>
+          <th>비용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Workers (API)</td>
+          <td>일 10만 요청</td>
+          <td><span class="cost-free">무료</span></td>
+        </tr>
+        <tr>
+          <td>D1 (데이터베이스)</td>
+          <td>5GB 저장 / 일 500만 읽기</td>
+          <td><span class="cost-free">무료</span></td>
+        </tr>
+        <tr>
+          <td>Pages (대시보드)</td>
+          <td>무제한</td>
+          <td><span class="cost-free">무료</span></td>
+        </tr>
+        <tr>
+          <td>Resend (이메일)</td>
+          <td>월 3,000건</td>
+          <td><span class="cost-free">무료</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="info-box">
+      대부분의 중소규모 사이트에서 <strong>완전 무료</strong>로 운영 가능합니다.
+    </div>
+  </div>
+
+  <!-- 추적 항목 -->
+  <div class="section">
+    <div class="section-label">Tracking</div>
+    <h2>추적 가능한 항목</h2>
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>설명</th>
+          <th>예시</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>utm_source</code></td>
+          <td>유입 채널</td>
+          <td>google, naver, facebook</td>
+        </tr>
+        <tr>
+          <td><code>utm_medium</code></td>
+          <td>유입 매체</td>
+          <td>organic, cpc, social, email</td>
+        </tr>
+        <tr>
+          <td><code>utm_campaign</code></td>
+          <td>캠페인 이름</td>
+          <td>spring_promo, brand_awareness</td>
+        </tr>
+        <tr>
+          <td><code>utm_term</code></td>
+          <td>검색 키워드 (광고)</td>
+          <td>클라우드 서버, CDN 가격</td>
+        </tr>
+        <tr>
+          <td><code>utm_content</code></td>
+          <td>콘텐츠 구분</td>
+          <td>banner_a, cta_bottom</td>
+        </tr>
+        <tr>
+          <td>Referrer</td>
+          <td>이전 페이지 URL</td>
+          <td>자동 감지</td>
+        </tr>
+        <tr>
+          <td>Landing Page</td>
+          <td>첫 방문 페이지</td>
+          <td>자동 감지</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="warn-box">
+      <strong>참고:</strong> Google 오가닉 검색의 키워드는 Google 정책상 추적 불가합니다. 키워드 추적은 Google Ads 등 유료 광고에서 <code>utm_term</code>을 설정해야 가능합니다.
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>
+    <a href="https://github.com/speedy-eric/framer-lead-tracker" target="_blank">GitHub</a>
+    &nbsp;&middot;&nbsp; MIT License &nbsp;&middot;&nbsp; Made with Cloudflare Workers + D1 + Pages
+  </p>
+</div>
+
+</body>
+</html>
